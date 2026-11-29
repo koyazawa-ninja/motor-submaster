@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
-    <title>モーターサブマスター v2.0.2</title>
-    <script type="module" crossorigin src="./assets/index-BSE2dE4J.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BTtCzw4I.css">
+    <title>モーターサブマスター v2.1.0</title>
+    <script type="module" crossorigin src="./assets/index-BUCW4wOW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BQJ5IF0p.css">
   </head>
   <body>
     <header class="command-header">
@@ -14,7 +14,7 @@
         <h1 class="brand-line">モーターサブマスター</h1>
         <div class="brand-metadata">
           <p class="subtitle">ニンジャスレイヤーTRPG向け AI活用支援ツール</p>
-          <span class="brand-version">v2.0.2</span>
+          <span class="brand-version">v2.1.0</span>
         </div>
       </div>
       <div class="header-utilities">
@@ -266,7 +266,15 @@
             <section class="image-workspace-block studio-transfer" aria-labelledby="image-transfer-heading">
               <div class="studio-section-heading"><p class="panel-kicker">02 / 外部AIで生成</p><h3 id="image-transfer-heading">制作指示を引き渡す</h3></div>
               <p id="image-purpose-help" class="studio-lead">サムネイルの背景用に、主役と余白のある一枚を設計します。</p>
-              <ol class="studio-handoff"><li><strong>制作指示をコピー</strong><span>入力した要件と設定をまとめてコピーします。</span><button type="button" id="image-copy-prompt" class="control primary">制作指示をコピー</button><p id="image-prompt-status" class="image-workspace-status" role="status" aria-live="polite">制作指示、転送準備ヨシ。内容を確認してコピーしてください。</p></li><li><strong>対話AIに画像用の指示文を作らせる</strong><span>コピーした内容を外部の対話AIへ貼り付けます。返答に含まれる指示文を、画像生成AIへ渡してください。</span></li><li><strong id="image-final-step">できたPNGをここで仕上げる</strong><span id="image-final-help">背景を読み込み、タイトルと装飾を重ねます。</span></li></ol>
+              <ol class="studio-handoff">
+                <li><strong>制作指示を対話AIに貼り付ける</strong><button type="button" id="image-copy-prompt" class="control primary">制作指示をコピー</button><p id="image-prompt-status" class="image-workspace-status" role="status" aria-live="polite">制作指示、転送準備ヨシ。内容を確認してコピーしてください。</p></li>
+                <li>
+                  <strong>返ってきたプロンプトで画像生成を依頼</strong>
+                  <span>画像生成に対応するAIなら、同じチャットで頼めます。<br>別の画像生成サービスにも渡せます。</span>
+                  <span>例「このプロンプトで画像を生成してください」</span>
+                </li>
+                <li><strong id="image-final-step">できたPNGをここで仕上げる</strong><span id="image-final-help">背景を読み込み、タイトルと装飾を重ねます。</span></li>
+              </ol>
               <div class="studio-png-handoff">
                 <div class="studio-png-handoff-copy"><span class="panel-kicker">生成後の素材づくり</span><p>単色背景を外部AIで透過素材に。</p></div>
                 <div class="studio-png-handoff-action"><button type="button" id="image-copy-transparent-png" class="control" aria-describedby="image-png-capability">透過PNG化の指示をコピー</button><p id="image-png-capability" class="studio-png-capability" role="tooltip">画像編集や透過PNGファイルの出力に対応しているかはAIによって異なります。対応するAIで使用してください。</p></div>
@@ -302,7 +310,7 @@
                 <p id="image-project-capabilities" class="image-project-capabilities"></p>
               </details>
             </div>
-            <details class="image-project-privacy"><summary>保存データに含まれるもの</summary><p class="panel-help">作業データには、背景・装飾の元PNGや画像生成用の設定が含まれます。<br>他の人へ共有する場合は、画像の権利・個人情報・内容をご確認ください。</p></details>
+            <details class="image-project-privacy"><summary>保存データに含まれるもの</summary><p class="panel-help">作業データには、背景・装飾の元PNG、文字、画像生成用の設定が含まれます。<br>他の人へ共有する場合は、画像の権利・個人情報・内容をご確認ください。</p></details>
           </section>
           <div class="studio-composer">
           <div class="studio-inspector">
@@ -330,20 +338,47 @@
             <div class="studio-type-color"><label>文字の縁色<input id="image-outline-color" type="color" value="#53349c"></label><button id="image-outline-black" type="button" class="control">縁を黒にする</button></div>
             <div class="studio-type-color"><label>タイトル下線色<input id="image-underline-color" type="color" value="#53349c"></label><label class="image-disclosure-control"><input id="image-underline-enabled" type="checkbox" checked> タイトル下線</label></div>
             <div class="studio-type-color"><label>最下端アクセント色<input id="image-bottom-accent-color" type="color" value="#2f80c9"></label><label class="image-disclosure-control"><input id="image-bottom-accent-enabled" type="checkbox" checked> 最下端アクセント</label></div>
-            <label>上部ラベル<input id="image-upper-label" type="text" autocomplete="off" placeholder="ラベル（任意）"></label>
+            <label>上部ラベル（作品種別など）<input id="image-upper-label" type="text" autocomplete="off" aria-describedby="image-upper-label-help" placeholder="ニンジャスレイヤーTRPG：シナリオ"></label>
+            <p id="image-upper-label-help" class="panel-help">サムネイルの上部に表示する任意の文字列です。</p>
             <p id="image-type-status" class="panel-help" role="status"></p>
             <label class="image-disclosure-control"><input id="image-disclosure-enabled" type="checkbox" checked> AI活用開示を表示</label>
             <p class="panel-help">※『当画像の作成にはAIを活用しています』の文を最下端に薄い透かし文字で追加します。</p>
           </section>
-          <section class="image-workspace-block"><div class="image-decoration-heading"><div class="studio-section-heading"><p class="panel-kicker">03 / 装飾</p><h3>装飾レイヤー</h3></div><span id="image-decoration-count">0 / 12</span></div>
-            <div class="image-decoration-file-actions"><label class="control file-control image-file-picker"><span class="image-file-picker-label">立ち絵・装飾を追加</span><span class="image-file-picker-status" data-image-file-status="decoration-add">ファイル未選択</span><input id="image-decoration-add" type="file" accept="image/png" data-image-file-kind="decoration-add"></label><label class="control file-control image-file-picker"><span class="image-file-picker-label">選択を置換</span><span class="image-file-picker-status" data-image-file-status="decoration-replace">ファイル未選択</span><input id="image-decoration-replace" type="file" accept="image/png" data-image-file-kind="decoration-replace" disabled></label></div>
+          <section class="image-workspace-block" aria-labelledby="image-decoration-heading">
+            <div class="image-decoration-heading"><div class="studio-section-heading"><p class="panel-kicker">03 / 装飾</p><h3 id="image-decoration-heading">装飾レイヤー</h3></div><span id="image-decoration-count">画像 0 / 12 · 文字 0 / 12</span></div>
+            <div class="image-decoration-file-actions"><label class="control file-control image-file-picker"><span class="image-file-picker-label">立ち絵・装飾を追加</span><span class="image-file-picker-status" data-image-file-status="decoration-add">ファイル未選択</span><input id="image-decoration-add" type="file" accept="image/png" data-image-file-kind="decoration-add"></label></div>
+            <button type="button" id="image-decoration-add-text" class="control">文字を追加</button>
             <div id="image-decoration-list" class="image-decoration-list" role="group" aria-label="装飾レイヤー。先頭が背面、末尾が前面です"></div>
             <button id="image-undo-decoration-delete" type="button" class="control" hidden>直前に削除した装飾を元に戻す</button>
-            <fieldset id="image-decoration-controls" disabled><legend class="studio-optional">レイヤーを選択すると操作できます</legend><label class="image-disclosure-control"><input id="image-decoration-visible" type="checkbox" checked> 選択した装飾を表示</label><div class="studio-transform"><label>X位置<input data-image-transform="x" aria-label="選択装飾X位置" type="number" min="-4096" max="1280" step="1" value="0"></label><label>Y位置<input data-image-transform="y" aria-label="選択装飾Y位置" type="number" min="-4096" max="670" step="1" value="0"></label><label>倍率<input data-image-transform="scale" aria-label="選択装飾倍率" type="number" min="0.01" max="4" step="0.01" value="1"></label></div><div class="image-decoration-actions"><button id="image-decoration-lower" type="button" class="control">背面へ</button><button id="image-decoration-raise" type="button" class="control">前面へ</button><button id="image-decoration-reset" type="button" class="control">中央・全体表示</button><button id="image-decoration-delete" type="button" class="control danger">削除</button></div></fieldset><p id="image-off-canvas-status" class="panel-help" role="status" hidden></p><p class="panel-help">最大12枚。先頭が背面、末尾が前面です。画像上で選択・ドラッグするか、数値入力で位置と倍率を調整できます。</p></section>
+            <fieldset id="image-decoration-controls" disabled>
+              <legend class="studio-optional">選択中のレイヤー</legend>
+              <label class="image-disclosure-control"><input id="image-decoration-visible" type="checkbox" checked> 選択した装飾を表示</label>
+              <div id="image-decoration-text-controls" class="image-decoration-text-controls" hidden>
+                <label>文字内容<textarea id="image-decoration-text" rows="3" maxlength="400" aria-describedby="image-decoration-text-help"></textarea></label>
+                <p id="image-decoration-text-help" class="panel-help">Enterで改行。出力範囲からはみ出た部分は切り取られます。</p>
+                <div class="image-decoration-text-style">
+                  <label>書体<select id="image-decoration-font"><option value="gothic">ゴシック</option><option value="mincho">明朝</option><option value="mono">等幅</option></select></label>
+                  <label>サイズ（px）<input id="image-decoration-text-size" type="number" min="12" max="160" value="40"></label>
+                  <label>文字色<input id="image-decoration-text-color" type="color" value="#ffffff"></label>
+                  <label>縁色<input id="image-decoration-text-outline" type="color" value="#132031"></label>
+                  <label class="image-disclosure-control"><input id="image-decoration-text-outline-enabled" type="checkbox" checked> 縁取り</label>
+                </div>
+              </div>
+              <div class="studio-transform">
+                <label>X位置<input data-image-transform="x" aria-label="選択装飾X位置" type="number" min="-4096" max="1280" step="1" value="0"></label>
+                <label>Y位置<input data-image-transform="y" aria-label="選択装飾Y位置" type="number" min="-4096" max="670" step="1" value="0"></label>
+                <label id="image-decoration-scale">倍率<input data-image-transform="scale" aria-label="選択装飾倍率" type="number" min="0.01" max="4" step="0.01" value="1"></label>
+              </div>
+              <div id="image-decoration-replace-control" class="image-decoration-file-actions" hidden><label class="control file-control image-file-picker"><span class="image-file-picker-label">選択を置換</span><span class="image-file-picker-status" data-image-file-status="decoration-replace">ファイル未選択</span><input id="image-decoration-replace" type="file" accept="image/png" data-image-file-kind="decoration-replace" disabled></label></div>
+              <div class="image-decoration-actions"><button id="image-decoration-lower" type="button" class="control">背面へ</button><button id="image-decoration-raise" type="button" class="control">前面へ</button><button id="image-decoration-reset" type="button" class="control">中央・全体表示</button><button id="image-decoration-delete" type="button" class="control danger">削除</button></div>
+            </fieldset>
+            <p id="image-off-canvas-status" class="panel-help" role="status" hidden></p>
+            <p class="panel-help">一覧の先頭が背面、末尾が前面です。ドラッグまたはX・Yの数値入力で位置を調整できます。</p>
+          </section>
           </div>
           <div class="image-workspace-canvas-block">
             <div class="studio-proof-header"><span class="panel-kicker">仕上がり確認</span><span>1280 × 670 / PNG</span><button type="button" id="image-export-png" class="control export" aria-describedby="image-export-help" disabled>完成画像（PNG）を保存</button></div>
-            <div class="studio-canvas-wrap"><canvas id="image-thumbnail-canvas" class="image-workspace-canvas" width="1280" height="670" role="img" aria-label="サムネイル出力プレビュー"></canvas><div id="image-canvas-empty" class="studio-empty"><div class="studio-acquisition-art" aria-hidden="true"><span class="studio-acquisition-plate"><span class="studio-acquisition-format">PNG</span><span class="studio-acquisition-index">01 / LOCAL SOURCE</span></span></div><div class="studio-empty-copy"><p class="panel-kicker">MOTOR SUBMASTER / IMAGE IN</p><h3>背景を読み込み、制作開始。</h3><p>タイトル・立ち絵・装飾を重ね、サムネイルに仕上げます。</p><button type="button" id="image-choose-background" class="control">背景画像（PNG）を選ぶ</button></div></div></div>
+            <div class="studio-canvas-wrap"><canvas id="image-thumbnail-canvas" class="image-workspace-canvas" width="1280" height="670" role="img" aria-label="サムネイル出力プレビュー"></canvas><div id="image-decoration-selection" class="image-decoration-selection" aria-hidden="true" hidden></div><div id="image-canvas-empty" class="studio-empty"><div class="studio-acquisition-art" aria-hidden="true"><span class="studio-acquisition-plate"><span class="studio-acquisition-format">PNG</span><span class="studio-acquisition-index">01 / LOCAL SOURCE</span></span></div><div class="studio-empty-copy"><p class="panel-kicker">MOTOR SUBMASTER / IMAGE IN</p><h3>背景を読み込み、制作開始。</h3><p>タイトル・立ち絵・装飾を重ね、サムネイルに仕上げます。</p><button type="button" id="image-choose-background" class="control">背景画像（PNG）を選ぶ</button></div></div></div>
             <div class="image-workspace-canvas-actions">
               <p id="image-export-help" class="control-help">背景画像（PNG）を読み込むと完成画像を保存できます。</p>
               <p class="panel-help">表示中の仕上がりを、原寸で保存します。</p>
@@ -386,9 +421,21 @@
             </div>
           </section>
           <section class="boss-config-section boss-basic-section" aria-labelledby="boss-basic-heading">
-            <div class="boss-config-section-heading"><span>B</span><h3 id="boss-basic-heading">基本条件</h3></div>
+            <div class="boss-config-section-heading">
+              <span>B</span><h3 id="boss-basic-heading">基本条件</h3>
+              <div class="boss-level-readout" data-boss-level-readout><span data-boss-level-label>レベル</span> <strong data-boss-level-number>03</strong><span class="boss-level-rank" data-boss-level-rank>ニュービー級</span></div>
+            </div>
             <div class="boss-config-fields">
-              <label>レベル<select name="level" required><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></label>
+              <div class="boss-level-gauge" data-boss-level-gauge>
+                <div class="boss-level-instrument">
+                  <div class="boss-level-choices" data-boss-level-choices role="radiogroup" aria-label="NPC生成レベル" aria-describedby="boss-level-description"></div>
+                  <canvas class="boss-level-current" aria-hidden="true"></canvas>
+                </div>
+                <div class="boss-level-description" data-boss-level-description>
+                  <p id="boss-level-description">『成長の壁(1)』突破前の実際平凡なニンジャ。</p>
+                </div>
+                <p id="boss-level-individual-note" class="boss-level-individual-note" data-boss-level-individual-note hidden>個別指定中は、下にあるNPCごとの値で生成します。</p>
+              </div>
               <div class="boss-generic-controls" data-boss-generic-controls>
                 <label>生成数<select name="generationCount" required><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
                 <label class="boss-check"><input name="perNpcLevel" type="checkbox" data-boss-per-npc-level> NPCごとにレベルを指定</label>
@@ -601,16 +648,21 @@
           <section><h3>作業中のデータ</h3><p>NPCはマップへ自動追加されません。ページを閉じる前に、必要な結果と下書きをコピーしてください。外部AIへの送信は、ご自身で行います。</p></section>
         </div>
         <div id="help-image-panel" role="tabpanel" aria-labelledby="help-image-tab" tabindex="0" hidden>
-          <section><p class="panel-kicker">画像資料 / 制作手順</p><h3>まず試すなら</h3><ol><li>サムネイル・挿絵・アイテム画像から用途を選び、内容を入力します。</li><li>「制作指示をコピー」で外部の対話AIへ貼り付けます。</li><li>返答を画像生成AIへ渡し、サムネイルならPNGを「サムネイルを仕上げる」で読み込みます。</li></ol><p>画像生成そのものは外部AIで行います。</p></section>
-          <section><h3>サムネイルを仕上げる</h3><p>「サムネイルを仕上げる」で背景画像（PNG）を読み込み、タイトルと立ち絵・装飾を重ねます。背景は中央・下端に合わせて切り抜きます。表示タイトルを変えても、制作指示の作品名は変わりません。</p><p>追加した立ち絵や装飾は一覧から選択し、表示・順序・位置・倍率を調整できます。画像上のドラッグと数値入力の両方が使えます。先頭が背面、末尾が前面です。</p><p>タイトル下線・最下端アクセント・AI活用開示は個別に切り替えられます。「完成画像（PNG）を保存」で1280 × 670の画像を保存します。</p></section>
+          <section><p class="panel-kicker">画像資料 / 制作手順</p><h3>まず試すなら</h3><ol>
+            <li>用途を選んで要件を入力します。制作指示をコピーし、対話AIに貼り付けます。</li>
+            <li>返ってきたプロンプトで画像生成を依頼します。AIの機能や設定によっては同じチャットで頼めます。別の画像生成サービスにもプロンプトを渡せます。<p>依頼例「このプロンプトで画像を生成してください」</p></li>
+            <li>サムネイルを作る場合は、生成したPNGを「サムネイルを仕上げる」で読み込みます。</li>
+          </ol></section>
+          <section><h3>サムネイルを仕上げる</h3><p>背景画像（PNG）を読み込み、タイトルや上部ラベルを重ねます。背景は中央・下端に合わせて切り抜きます。表示タイトルを変えても、制作指示の作品名は変わりません。</p><p>追加したPNGと文字は、同じ装飾レイヤー一覧で位置・重ね順・表示を調整できます。先頭が背面、末尾が前面です。位置の調整には、プレビュー上のドラッグとX・Yの数値入力が使えます。</p><p>タイトル下線・最下端アクセント・AI活用開示は個別に切り替えられます。「完成画像（PNG）を保存」で1280 × 670の画像を保存します。</p></section>
           <section><h3>挿絵・アイテム画像</h3><p>生成した画像は外部AI側で保存・利用してください。この画面での文字・装飾の合成はサムネイル専用です。アイテム画像には、切り抜きやすい単色背景も指定できます。</p></section>
           <section><h3>単色背景を透過素材にする</h3><p>生成した立ち絵やアイテム画像が単色背景なら「透過PNG化の指示をコピー」を使えます。画像と指示を一緒に、画像編集と透過PNGファイル出力に対応するAIへ渡してください。対応状況はAIや利用環境によって異なります。市松模様や別の背景を描き込んだ画像ではなく、アルファチャンネルで背景が透明なPNGを求める指示です。</p></section>
-          <section><h3>画像の上限と保存</h3><p>装飾は最大12枚。PNGは1枚16 MiB以下・各辺4096px以下・8,388,608画素以下です。画像展開容量は背景と非表示の装飾も含めた全画像の画素数で、合計24 MP相当まで。一時的な画像展開は32 MP相当までです（1 MP相当＝1,048,576画素）。実際のメモリ使用量ではありません。上限を超える画像を選んでも、直前の仕上がりは残ります。</p><p>制作中の内容は、このページを閉じると失われます。必要な制作指示と完成PNGを保存してください。AIへの自動送信は行いません。</p></section>
+          <section><h3>画像の上限と保存</h3><p>装飾はPNGを12枚、文字を12個まで追加できます。PNGは1枚16 MiB以下・各辺4096px以下・8,388,608画素以下です。画像展開容量には背景と非表示のPNGも含まれ、合計24 MP相当、一時的には32 MP相当までです（1 MP相当＝1,048,576画素）。上限を超える画像を選んでも、直前の仕上がりは残ります。</p><p>制作を続ける場合は「作業データを保存」でZIPを保存してください。完成PNGは画像として保存できます。</p></section>
         </div>
         <div id="help-boss-panel" role="tabpanel" aria-labelledby="help-boss-tab" tabindex="0" hidden>
           <section><p class="panel-kicker">NPC Data / Encounter Draft</p><h3>NPCデータを用意する</h3><p><strong>まず試すなら：</strong>通常のNPCなら「NPCデータを生成」を選び、レベルと生成数を確認します。</p><ol><li>「NPCを生成」を押します。</li><li>必要なNPCデータをコピーします。</li><li>対応するランダム生成シナリオで使うときだけ、用途を切り替えます。</li></ol></section>
+          <section><h3>生成レベルの見方</h3><p>ゲージの数字を選んでレベルを指定します。階級は本ツールと作者の自作シナリオで使う生成の目安です。Lv4までは『成長の壁(1)』突破前、Lv5〜6は出目に応じて1〜2能力、Lv7〜8は基礎3能力が突破します。高位ソウルや特殊能力、人数補正を含む実際のデータは、生成後に確認できます。</p><p>「NPCごとにレベルを指定」をオンにすると、通常のNPCは個別ゲージの値で生成します。動きを止めるには「表示設定」で画面演出を「抑制」にします。</p></section>
           <section><h3>シナリオプロフィール</h3><p>デッドリー・ヴィジョンズはPC人数に応じた生成・選択と、PC3／PC4以上の人数補正を使います。スカウト部門の日常はPC1／PC2の生成・選択を使い、デッドリー・ヴィジョンズの人数補正は適用しません。</p></section>
-          <section><h3>固定と部分再生成</h3><p>残したい出目は固定できます。各表だけを振り直すか、候補単位で固定されていない表を再生成できます。壁やアーチ級D3は条件がなくなると解除されます。出目を確かめたいときは生成記録を開きます。</p></section>
+          <section><h3>NPCカスタマイズ</h3><ul><li>「生成表」で残したい出目を固定し、表ごと、または候補単位で振り直せます。壁やアーチ級D3は条件がなくなると解除されます。</li><li>「所持項目」では定番、既存生成表の項目、自由入力を追加できます。生成された項目は除外・復元でき、能力で自動獲得した項目には獲得条件が表示されます。自由入力のスキル名に●が含まれると自動獲得欄に表示しますが、能力条件や効果は自動付与されません。能力による取得と重複する場合は注意を確認してください。名称に『』は使用できません。</li><li>「数値調整」で現在値を見ながら差分を入力し、適用します。同じ候補を振り直しても追加項目と差分は残ります。「すべての調整を解除」で最新の生成結果へ戻せます。</li></ul><p>コピー前に入力を適用するか取り消してください。元の出目や報酬は生成記録で確認できます。</p></section>
           <section><h3>基礎データと出撃データ</h3><p>「基礎データをコピー」は人数補正前の生成候補をコピーします。「出撃データをコピー」は選択確定後のデータをコピーし、人数補正があるシナリオでは補正後の値を含みます。基礎データはそのまま保持され、補正しても基礎能力と出目は変わりません。ミニオン強化は外部準備が必要で、ミニオン自身の万札は0です。</p></section>
         </div>
         <div id="help-combat-panel" role="tabpanel" aria-labelledby="help-combat-tab" tabindex="0" hidden>
